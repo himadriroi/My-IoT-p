@@ -1,0 +1,115 @@
+# ESP8266 Smart Home Controller
+
+**Description:**  
+Control multiple devices connected to an ESP8266 via web interface. Supports relays (on/off), dimmer (intensity control), fan (speed control), and HC-SR04 ultrasonic sensor. Real-time data via WebSocket.  
+
+⚠ Note: Dimmer & Fan speed functions are under development.
+
+---
+
+## Features
+- Automatic WiFi configuration (WiFiManager)  
+- OTA firmware updates (ArduinoOTA)  
+- mDNS support: access via `http://{yourhostname}.local`  
+- Persistent device configuration (LittleFS)  
+- Web interface:  
+  - Add, delete, control devices  
+  - Real-time sensor updates (WebSocket)  
+  - Supports up to 10 devices  
+
+---
+
+## Hardware Required
+- ESP8266 (NodeMCU / Wemos D1 Mini)  
+- Relay module(s)  
+- HC-SR04 Ultrasonic sensor  
+- Optional: dimmer module / fan module  
+- Jumper wires, breadboard  
+
+---
+
+## Pin Mapping (default)
+
+| Component       | ESP8266 Pin |
+|-----------------|-------------|
+| HC-SR04 TRIG    | D5 (GPIO14) |
+| HC-SR04 ECHO    | D6 (GPIO12) |
+| Device pins     | User-defined in web UI |
+
+---
+
+## Setup Instructions
+
+### 1. Flashing the ESP8266
+1. Install Arduino IDE + ESP8266 board support  
+2. Install libraries:  
+   - ESP8266WiFi  
+   - ESP8266WebServer  
+   - ESP8266mDNS  
+   - WiFiManager  
+   - ArduinoOTA  
+   - ArduinoJson  
+   - WebSocketsServer  
+   - LittleFS  
+3. Upload the code to ESP8266  
+
+### 2. WiFi Configuration
+1. First boot: ESP8266 starts AP `AutoHomeAP`  
+2. Connect to AP, configure WiFi  
+3. ESP8266 restarts and connects automatically  
+
+### 3. Access Web Interface
+- Browser: `http://{yourhostname}.local`  
+- Or use ESP IP from Serial Monitor  
+
+### 4. Web UI Overview
+
+**a. Device List:**  
+- Displays connected devices, type, and state  
+
+**b. Device Controls:**  
+- Relay: ON/OFF toggle  
+- Dimmer: Slider (0–100%) → Under development  
+- Fan: Speed buttons (Off/Low/Med/High) → Under development  
+
+**c. Add New Device:**  
+- Enter Device Name  
+- Select Type (relay [recommanded], dimmer, fan)  
+- Assign GPIO Pin  
+- Click Add Device  
+
+**d. Delete Device:**  
+- Click × next to device  
+
+### 5. Sensor Section
+- HC-SR04 displays distance in cm, mm, inches, meters  
+- Real-time update via WebSocket  
+
+### 6. Controlling Devices via WebSocket
+- ESP8266 broadcasts sensor data  
+- Device states update in real-time  
+
+### 7. OTA Firmware Update
+- Connect ESP8266 to same WiFi  
+- Arduino IDE → Tools → Port → OTA  
+- Upload firmware wirelessly  
+
+### 8. Notes
+- Relay Active LOW: ON → GPIO LOW, OFF → GPIO HIGH  
+- Dimmer & Fan under development  
+- Max 10 devices supported  
+
+### 9. Troubleshooting
+
+| Issue                        | Solution                                   |
+|-------------------------------|--------------------------------------------|
+| Cannot connect to WiFi        | Reset ESP, check SSID/password             |
+| Web page not loading          | Check mDNS `{yourhostname}.local` or IP    |
+| Device state not updating     | Refresh page, check Serial Monitor         |
+| Sensor shows -1               | Out of range (0–400cm)                     |
+
+### 10. Example Use Cases
+- Smart home relay control  
+- Monitor water level with HC-SR04  
+- Fan speed control (future)  
+- Light dimming (future)  
